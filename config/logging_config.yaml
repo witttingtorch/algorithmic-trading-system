@@ -1,0 +1,55 @@
+version: 1
+disable_existing_loggers: False
+
+formatters:
+
+  simple:
+    format: "%(levelname)s | %(name)s | %(message)s"
+
+  detailed:
+    format: "%(asctime)s | %(levelname)s | %(name)s | %(filename)s:%(lineno)d | %(message)s"
+
+
+handlers:
+
+  console:
+    class: logging.StreamHandler
+    level: INFO
+    formatter: simple
+    stream: ext://sys.stdout
+
+
+  file:
+    class: logging.FileHandler
+    level: DEBUG
+    formatter: detailed
+    filename: logs/trading_system.log
+    encoding: utf8
+
+
+loggers:
+
+  data:
+    level: DEBUG
+    handlers: [console, file]
+    propagate: no
+
+  strategies:
+    level: DEBUG
+    handlers: [console, file]
+    propagate: no
+
+  backtesting:
+    level: DEBUG
+    handlers: [console, file]
+    propagate: no
+
+  execution:
+    level: INFO
+    handlers: [console, file]
+    propagate: no
+
+
+root:
+  level: INFO
+  handlers: [console, file]
